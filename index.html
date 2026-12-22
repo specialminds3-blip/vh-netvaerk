@@ -418,7 +418,51 @@
 .updateBtn{background:#263c59;color:white;width:100%;margin-top:8px}
 </style>
 <link rel="stylesheet" href="vh-theme.css"><link rel="stylesheet" href="../vh-faelles/vh-header.css"><script src="../vh-faelles/vh-header.js"></script><style>.vh-connected .titleLine{display:none!important}.vh-connected .app{max-width:none;width:100%;padding-top:0}.vh-connected .app>header{display:none}
-#sharedHeader{width:100%;min-width:0}#sharedHeader .vh-shared-header h1{padding:0;min-height:0;white-space:normal}#sharedHeader .vh-shared-header button{min-width:0;box-shadow:none}#sharedHeader .vh-shared-header{padding-top:max(8px,env(safe-area-inset-top))}</style><script>if(window.VHHeader)document.documentElement.classList.add("vh-connected");</script></head>
+#sharedHeader{width:100%;min-width:0}#sharedHeader .vh-shared-header h1{padding:0;min-height:0;white-space:normal}#sharedHeader .vh-shared-header button{min-width:0;box-shadow:none}#sharedHeader .vh-shared-header{padding-top:max(8px,env(safe-area-inset-top))}</style><script>if(window.VHHeader)document.documentElement.classList.add("vh-connected");</script><style>
+.vh-color-editor{margin:12px 0;color:#203040}
+.vh-color-label{font-weight:700;margin-bottom:8px}
+.vh-color-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.vh-color-editor .vh-color-choice{box-sizing:border-box;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-width:0;min-height:76px;margin:0;padding:7px 3px;border:2px solid #c6d0d6;border-radius:12px;background:#fff;color:#203040;font:600 15px/1.2 system-ui,sans-serif;text-align:center;cursor:pointer}
+.vh-color-choice[aria-pressed=true],.vh-color-choice[data-selected=true]{border:3px solid #21834e;padding:6px 2px;box-shadow:0 0 0 1px #21834e}
+.vh-color-swatch{display:block;width:90%;height:28px;border:1px solid #aeb8bf;border-radius:6px}
+.vh-color-white{background:#fff}.vh-color-black{background:#000}.vh-color-custom{background:linear-gradient(90deg,#f36c6c,#f4d15d,#58c783,#54a5d9,#9675dc,#ea87b0)}
+.vh-color-editor input[type=color]{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+.vh-color-choice:focus-within,.vh-color-choice:focus-visible{outline:3px solid #2469a8;outline-offset:2px}
+.vh-color-editor .vh-color-reset{margin:7px 0 0;padding:6px 4px;min-height:38px;border:0;background:transparent;color:#2469a8;font:600 14px system-ui,sans-serif;text-decoration:underline}
+.vh-color-editor .vh-color-current{display:flex;align-items:center;gap:8px;margin:8px 0 0;font:14px system-ui,sans-serif}
+.vh-color-current .vh-preview{width:24px;height:24px;border:1px solid #aeb8bf;border-radius:5px}
+
+#adminModal .vh-view-settings{padding:10px 12px;margin:12px 0;border:1px solid #c6d0d6;border-radius:12px;background:#f5f7f9;color:#203040}
+#adminModal .vh-view-settings summary{font:700 18px system-ui,sans-serif;cursor:pointer;padding:7px 0}
+#adminModal .vh-view-settings label.vh-direction-label{display:block;margin:10px 0 4px;padding:0;font:600 16px system-ui,sans-serif}
+#adminModal .vh-view-settings select{width:100%;min-height:44px;background:white;color:#203040;border:1px solid #aeb8bf;border-radius:8px;padding:8px;font:inherit}
+#adminModal .vh-view-hint{font:14px/1.4 system-ui,sans-serif;color:#526778;margin:5px 0 10px}
+#adminModal .vh-color-editor .vh-color-choice{font:600 15px/1.2 system-ui,sans-serif;padding:7px 3px;margin:0;line-height:1.2}
+#adminModal .vh-color-editor .vh-color-choice[aria-pressed=true],#adminModal .vh-color-editor .vh-color-choice[data-selected=true]{padding:6px 2px}
+#adminModal .vh-color-editor .vh-color-reset{padding:6px 4px;margin:7px 0 0;font:600 14px system-ui,sans-serif;background:transparent;color:#2469a8}
+
+
+#adminModal .vh-color-editor .vh-color-choice{background:#fff;color:#203040;display:flex;margin:0}
+#adminModal .vh-color-editor .vh-color-choice[aria-pressed=true],#adminModal .vh-color-editor .vh-color-choice[data-selected=true]{border:3px solid #21834e;padding:6px 2px;box-shadow:0 0 0 1px #21834e}
+#adminModal .vh-color-editor input[type=color]{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0}
+#adminModal .vh-color-editor .vh-color-reset{background:transparent;color:#2469a8;margin:7px 0 0;border:0;box-shadow:none}
+#adminModal .vh-view-settings .vh-save-view{width:100%;min-height:44px;background:#246b8e;color:white;font:700 16px system-ui,sans-serif;border:0;border-radius:10px;padding:10px;margin:12px 0 0;box-shadow:none}
+#adminModal .vh-view-result{font:14px/1.3 system-ui,sans-serif;color:#203040;margin:7px 0 0;min-height:1em}
+#adminModal .vh-view-result:empty{display:none}
+
+/* Shared header and gallery fill the same viewport without clipping the grid. */
+.vh-connected body{display:flex;flex-direction:column;height:100dvh;min-height:0}
+.vh-connected #sharedHeader{flex:0 0 auto}
+.vh-connected .app{flex:1 1 0;height:auto;min-height:0;margin:0 auto}
+.vh-connected .grid{min-height:0}
+/* Valgfri baggrund omkring kontaktkortene. Kort og dialoger beholder kontrasten. */
+:root[data-vh-custom-background="true"],:root[data-vh-custom-background="true"] body{background:var(--vh-view-bg)}
+:root[data-vh-custom-background="true"] .app>header .hint,
+:root[data-vh-custom-background="true"] .app>header .titleLine h1,
+:root[data-vh-custom-background="true"] .grid>.empty{color:var(--vh-view-fg)}
+#adminModal .vh-color-editor .vh-color-choice{max-width:none;min-width:0}
+
+</style></head>
 
 <body><div id="sharedHeader"></div><script>(function(){if(!window.VHHeader)return;try{const embedded=window.parent!==window;const h=VHHeader.mount(document.getElementById('sharedHeader'),{title:'Netværk',logoUrl:'../vh-faelles/vh-logo.png',onAdmin:()=>{const b=document.getElementById('hiddenAdminLogo');if(b){b.click();b.click();b.click();}},onBack:embedded?()=>window.parent.postMessage({type:'VH_BACK'},location.origin):undefined});const measure=()=>document.documentElement.style.setProperty('--vh-actual-header',h.element.offsetHeight+'px');measure();if(window.ResizeObserver)new ResizeObserver(measure).observe(h.element);if(embedded)window.parent.postMessage({type:'VH_HEADER_READY'},location.origin);}catch(e){document.documentElement.classList.remove('vh-connected');document.getElementById('sharedHeader').replaceChildren();}})();</script>
 <div class="app">
@@ -436,7 +480,15 @@
 
 <div class="modalBackdrop" id="adminModal">
   <div class="modal">
-    <h2>Administrer netværk</h2>
+    <h2>Administrer netværk</h2><details class="vh-view-settings" id="vhViewDetails"><summary>Visningsindstillinger</summary>
+<label class="vh-direction-label" for="vhViewDirection">Skærmretning</label>
+<select id="vhViewDirection"><option value="default">Standard (enhedsafhængig)</option><option value="portrait">Lodret</option><option value="landscape">Vandret</option></select>
+<p class="vh-view-hint" id="vhViewHint">Skærmretningen synkroniseres med Vores Hverdag.</p>
+<div class="vh-color-editor" id="viewColor"><div class="vh-color-label">Baggrundsfarve</div><div class="vh-color-choices" role="group" aria-label="Baggrundsfarve">
+<button type="button" class="vh-color-choice" data-color="#ffffff" aria-pressed="false"><span class="vh-color-swatch vh-color-white"></span>Hvid</button>
+<button type="button" class="vh-color-choice" data-color="#000000" aria-pressed="false"><span class="vh-color-swatch vh-color-black"></span>Sort</button>
+<label class="vh-color-choice vh-palette"><span class="vh-color-swatch vh-color-custom"></span>Vælg farve<input type="color" id="viewColorInput" aria-label="Vælg en valgfri baggrundsfarve"></label>
+</div><div class="vh-color-current"><span class="vh-preview"></span><span class="vh-current-text"></span></div><button type="button" class="vh-color-reset">Gendan standardbaggrund</button></div><button type="button" class="vh-save-view" id="vhSaveView">Gem visningsindstillinger</button><p class="vh-view-result" id="vhViewResult" role="status"></p></details>
     <button class="mainBtn" id="newPersonBtn">+ Opret person</button>
 
     <p class="note">
@@ -444,7 +496,7 @@
       Tryk på ⭐ for at gøre en person til favorit.
     </p>
 
-    <div id="adminList"></div><p class="note" style="text-align:center">VH Netværk · 1.2.3</p>
+    <div id="adminList"></div><p class="note" style="text-align:center">VH Netværk · 1.2.4</p>
     <button class="lightBtn" id="closeAdminBtn" style="width:100%;margin-top:14px;">Luk</button>
   </div>
 </div>
@@ -487,6 +539,85 @@
 <button class="closeVideoFloating" id="closeVideoBtn">×</button>
 
 <script>
+function vhValidColor(value){return typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value)}
+function vhColorEditor(root,initial,defaultColor){
+ const input=root.querySelector('input[type=color]');
+ const buttons=[...root.querySelectorAll('button[data-color]')];
+ const palette=root.querySelector('.vh-palette'),preview=root.querySelector('.vh-preview'),label=root.querySelector('.vh-current-text');
+ function set(value){
+  value=vhValidColor(value)?value.toLowerCase():'';
+  root.dataset.value=value;
+  input.value=value||defaultColor;
+  for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.color===value));
+  palette.dataset.selected=String(!!value&&!buttons.some(b=>b.dataset.color===value));
+  preview.style.backgroundColor=value||defaultColor;
+  label.textContent=value==='#ffffff'?'Hvid':value==='#000000'?'Sort':value?'Valgt farve':'Standardbaggrund';
+ }
+ for(const b of buttons)b.onclick=()=>set(b.dataset.color);
+ input.oninput=input.onchange=()=>set(input.value);
+ const reset=root.querySelector('.vh-color-reset');if(reset)reset.onclick=()=>set('');
+ set(initial);
+}
+
+const VH_VIEW_ID='netvaerk', VH_VIEW_DEFAULT='#f0f4f8', VH_VIEW_PORTAL_KEY='aes-portal-settings-v1',
+ VH_VIEW_LOCAL_KEY='vh-view-local-v1:'+VH_VIEW_ID;
+function vhViewOrientation(v){return ['default','portrait','landscape'].includes(v)?v:'default'}
+function vhViewRecord(){
+ try{
+  const portal=JSON.parse(localStorage.getItem(VH_VIEW_PORTAL_KEY));
+  const app=Array.isArray(portal?.apps)?portal.apps.find(a=>{
+   try{const u=new URL(a.url,location.href);return u.origin===location.origin&&u.pathname.split('/')[1]==='vh-'+VH_VIEW_ID}catch{return false}
+  }):null;
+  if(app)return {portal,app};
+ }catch{}
+ return null;
+}
+function vhReadView(){
+ let saved=vhViewRecord()?.app;
+ if(!saved)try{saved=JSON.parse(localStorage.getItem(VH_VIEW_LOCAL_KEY))}catch{}
+ return {orientation:vhViewOrientation(saved?.orientation),background:vhValidColor(saved?.background)?saved.background.toLowerCase():''};
+}
+function vhViewPaint(){
+ const view=vhReadView(),root=document.documentElement;
+ const color=view.background||VH_VIEW_DEFAULT;
+ const rgb=color.slice(1).match(/../g).map(x=>parseInt(x,16));
+ // WCAG relative luminance: choose black/dark or white with stronger contrast.
+ const lin=rgb.map(n=>{n/=255;return n<=.04045?n/12.92:Math.pow((n+.055)/1.055,2.4)});
+ const lum=lin[0]*.2126+lin[1]*.7152+lin[2]*.0722;
+ root.style.setProperty('--vh-view-bg',color);
+ root.style.setProperty('--vh-view-fg',view.background?(lum>.179?'#000000':'#ffffff'):'#244b5a');
+ root.dataset.vhCustomBackground=view.background?'true':'false';
+}
+function vhViewOpen(){
+ const v=vhReadView();document.getElementById('vhViewResult').textContent='';
+ document.getElementById('vhViewDetails').open=false;
+ document.getElementById('vhViewDirection').value=v.orientation;
+ document.getElementById('vhViewHint').textContent=window.parent===window?
+ 'Retningen gælder, når appen åbnes fra Vores Hverdag. Ved direkte åbning følger appen enhedens skærmretning.':
+ 'Skærmretningen synkroniseres med portalens samlede oversigt.';
+ vhColorEditor(document.getElementById('viewColor'),v.background,VH_VIEW_DEFAULT);
+}
+function vhViewSave(){
+ const view={orientation:vhViewOrientation(document.getElementById('vhViewDirection').value),background:document.getElementById('viewColor').dataset.value||''};
+ const record=vhViewRecord();
+ if(record){
+  record.app.orientation=view.orientation;
+  if(vhValidColor(view.background))record.app.background=view.background;else delete record.app.background;
+  localStorage.setItem(VH_VIEW_PORTAL_KEY,JSON.stringify(record.portal));
+ }else localStorage.setItem(VH_VIEW_LOCAL_KEY,JSON.stringify(view));
+ vhViewPaint();
+ if(window.parent!==window)window.parent.postMessage({type:'VH_VIEW_CHANGED'},location.origin);
+}
+vhViewPaint();
+window.addEventListener('storage',e=>{if(e.key===VH_VIEW_PORTAL_KEY||e.key===VH_VIEW_LOCAL_KEY)vhViewPaint()});
+
+
+document.getElementById('vhSaveView').onclick=()=>{
+ const status=document.getElementById('vhViewResult');
+ try{vhViewSave();status.textContent='Visningsindstillinger gemt.'}
+ catch(e){status.textContent='Kunne ikke gemme. Prøv igen.'}
+};
+
 const STORAGE_KEY = "familieVideoPersonerV3";
 const DB_NAME = "familieVideoDBV2";
 const DB_VERSION = 1;
@@ -806,6 +937,7 @@ function movePerson(id, direction){
 }
 
 function openAdmin(){
+    vhViewOpen();
   renderAdminList();
   adminModal.classList.add("show");
 }
